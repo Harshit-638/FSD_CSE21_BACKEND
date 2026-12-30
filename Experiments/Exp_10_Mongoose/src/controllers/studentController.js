@@ -3,7 +3,8 @@ import Student from "../models/Student.js";
 
 export async function listStudents(req, res, next) {
   try {
-    const records = await Student.find().sort({ rollNumber: 1 });
+    const filter = req.query.branch ? { branch: req.query.branch } : {};
+    const records = await Student.find(filter).sort({ rollNumber: 1 });
     res.status(200).json({ success: true, count: records.length, data: records });
   } catch (err) {
     next(err);
@@ -52,7 +53,10 @@ export async function editStudent(req, res, next) {
     }
     return res.status(200).json({ success: true, data: updated });
   } catch (err) {
-    if (err.name === "ValidationError" || err.code === 11000) {
+    if (err.code === 11000) {
+      return res.status(409).json({ success: false, message: "Roll number already exists" });
+    }
+    if (err.name === "ValidationError") {
       return res.status(400).json({ success: false, message: err.message });
     }
     return next(err);
