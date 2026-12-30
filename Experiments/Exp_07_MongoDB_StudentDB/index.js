@@ -12,6 +12,9 @@ async function dbConnect() {
     console.log("MongoDB connected successfully");
 
     const db = client.db(dbName);
+    await db.command({ ping: 1 });
+    console.log(`Database '${dbName}' ping successful.`);
+
     const collections = await db.listCollections({ name: collectionName }).toArray();
 
     if (collections.length === 0) {
@@ -21,8 +24,10 @@ async function dbConnect() {
       console.log(`Collection '${collectionName}' already exists in '${dbName}'.`);
     }
 
+    const docCount = await db.collection(collectionName).countDocuments();
     const allCollections = await db.listCollections().toArray();
     console.log("Collections:", allCollections.map((c) => c.name));
+    console.log(`Documents in '${collectionName}':`, docCount);
   } catch (error) {
     console.error("Error connecting to MongoDB:", error.message);
     process.exitCode = 1;
