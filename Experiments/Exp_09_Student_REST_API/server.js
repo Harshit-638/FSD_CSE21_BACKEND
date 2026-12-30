@@ -108,6 +108,10 @@ app.delete("/students/:id", async (req, res) => {
   }
 });
 
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: "Route not found" });
+});
+
 async function startServer() {
   await mongoose.connect(MONGO_URI);
   console.log("Connected to MongoDB:", MONGO_URI);
