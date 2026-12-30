@@ -44,6 +44,12 @@ async function runCrudOperations() {
     );
     console.log(`\nUpdated rollNumber 101 (matched: ${updateRes.matchedCount}, modified: ${updateRes.modifiedCount}).`);
 
+    const updatedStudent = await collection.findOne(
+      { rollNumber: 101, labTag: "exp08" },
+      { projection: { _id: 0, rollNumber: 1, name: 1, age: 1, semester: 1 } }
+    );
+    console.log("Verified updated student (findOne + projection):", updatedStudent);
+
     // 4. DELETE: Remove one student record
     const deleteRes = await collection.deleteOne({ rollNumber: 103, labTag: "exp08" });
     console.log(`Deleted rollNumber 103 (deletedCount: ${deleteRes.deletedCount}).`);

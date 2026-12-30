@@ -21,6 +21,14 @@ studentDb.students.updateOne(
   { $set: { age: 21, semester: 4 } }
 );
 
+print("Verified updated student (findOne + projection):");
+printjson(
+  studentDb.students.findOne(
+    { rollNumber: 401 },
+    { _id: 0, rollNumber: 1, name: 1, age: 1, semester: 1 }
+  )
+);
+
 // 4. Delete a student record
 studentDb.students.deleteOne({ rollNumber: 403 });
 
