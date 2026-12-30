@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>Student Registration</h1>
+      <p class="subtitle">Register student details into MongoDB using Express and Mongoose.</p>
+
+      <form id="registrationForm" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter full name" required />
+
+        <label for="rollNumber">Roll Number</label>
+        <input id="rollNumber" name="rollNumber" type="text" placeholder="Enter roll number" required />
+
+        <label for="branch">Branch</label>
+        <select id="branch" name="branch" required>
+          <option value="">-- Select Branch --</option>
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="ME">ME</option>
+          <option value="CE">CE</option>
+        </select>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Enter college email" required />
+
+        <button id="submitBtn" type="submit">Register Student</button>
+      </form>
+
+      <div id="statusMessage" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <h2>Registered Students</h2>
+        <span id="studentCount" class="badge">0</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Roll Number</th>
+              <th>Branch</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody">
+            <tr>
+              <td colspan="4" class="empty">Loading students...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMessage = document.getElementById("statusMessage");
+    const studentsBody = document.getElementById("studentsBody");
+    const studentCount = document.getElementById("studentCount");
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]);
+    }
+
+    function showStatus(text, type) {
+      statusMessage.textContent = text;
+      statusMessage.className = `status ${type}`;
+    }
+
+    async function loadStudents() {
+      try {
+        const res = await fetch("/students");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Could not load students.");
+
+        const list = data.students || [];
+        studentCount.textContent = list.length;
+
+        if (list.length === 0) {
+          studentsBody.innerHTML = '<tr><td colspan="4" class="empty">No students registered yet.</td></tr>';
+          return;
+        }
+
+        studentsBody.innerHTML = list
+          .map(
+            (s) => `
+              <tr>
+                <td>${escapeHtml(s.name)}</td>
+                <td>${escapeHtml(s.rollNumber)}</td>
+                <td>${escapeHtml(s.branch)}</td>
+                <td>${escapeHtml(s.email)}</td>
+              </tr>
+            `
+          )
+          .join("");
+      } catch (err) {
+        studentsBody.innerHTML = '<tr><td colspan="4" class="empty">Unable to load registered students.</td></tr>';
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMessage.textContent = "";
+      statusMessage.className = "status";
+
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        rollNumber: document.getElementById("rollNumber").value.trim(),
+        branch: document.getElementById("branch").value.trim(),
+        email: document.getElementById("email").value.trim()
+      };
+
+      if (!payload.name || !payload.rollNumber || !payload.branch || !payload.email) {
+        showStatus("Please fill in all fields before submitting.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch("/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          showStatus(result.message || "Registration failed.", "error");
+          return;
+        }
+
+        showStatus(result.message || "Student registered successfully!", "success");
+        form.reset();
+        await loadStudents();
+      } catch (err) {
+        showStatus("Could not connect to the server.", "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    loadStudents();
+  </script>
+</body>
+</html>

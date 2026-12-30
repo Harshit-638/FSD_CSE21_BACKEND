@@ -1,0 +1,17 @@
+{
+  "name": "student-registration",
+  "version": "1.0.0",
+  "description": "Student Registration Form with Express, Mongoose, and MongoDB",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["express", "mongoose", "mongodb", "student-registration"],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "mongoose": "^9.0.0"
+  }
+}
