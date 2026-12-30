@@ -1,8 +1,9 @@
 // Perform CRUD Operations using fs/promises
 
 import * as fs from "fs/promises";
+import { fileURLToPath } from "url";
 
-const fileName = "student.txt";
+const fileName = fileURLToPath(new URL("./student.txt", import.meta.url));
 
 // CREATE
 async function createFile() {
