@@ -48,9 +48,20 @@ app.post("/students", async (req, res) => {
 async function start() {
   await mongoose.connect(MONGO_URI);
   console.log("Connected to MongoDB:", MONGO_URI);
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, () => {
     console.log(`Dockerized Node + MongoDB service running on port ${PORT}`);
   });
+
+  async function shutdown(signal) {
+    console.log(`Received ${signal}. Closing server and MongoDB connection...`);
+    server.close(async () => {
+      await mongoose.connection.close();
+      process.exit(0);
+    });
+  }
+
+  process.on("SIGINT", () => shutdown("SIGINT"));
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
 }
 
 start().catch((err) => {

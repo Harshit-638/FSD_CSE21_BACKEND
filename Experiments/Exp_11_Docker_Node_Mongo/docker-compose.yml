@@ -10,6 +10,7 @@ services:
   app:
     build: .
     container_name: exp11-node-service
+    restart: unless-stopped
     ports:
       - "3011:3011"
     environment:
