@@ -47,13 +47,19 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (method === "GET" && path === "/tasks") {
-      return respondJson(res, 200, { success: true, count: tasks.length, data: tasks });
+      const doneParam = parsedUrl.searchParams.get("done");
+      let result = tasks;
+      if (doneParam === "true" || doneParam === "false") {
+        const flag = doneParam === "true";
+        result = tasks.filter((t) => t.done === flag);
+      }
+      return respondJson(res, 200, { success: true, count: result.length, data: result });
     }
 
     if (method === "POST" && path === "/tasks") {
       const body = await parseJsonBody(req);
-      if (!body.topic || typeof body.topic !== "string") {
-        return respondJson(res, 400, { success: false, message: "Field 'topic' is required" });
+      if (typeof body.topic !== "string" || body.topic.trim() === "") {
+        return respondJson(res, 400, { success: false, message: "Field 'topic' must be a non-empty string" });
       }
       const created = {
         id: nextTaskId++,
@@ -79,7 +85,12 @@ const server = http.createServer(async (req, res) => {
 
       if (method === "PUT") {
         const body = await parseJsonBody(req);
-        if (body.topic !== undefined) tasks[idx].topic = String(body.topic).trim();
+        if (body.topic !== undefined) {
+          if (typeof body.topic !== "string" || body.topic.trim() === "") {
+            return respondJson(res, 400, { success: false, message: "Field 'topic' must be a non-empty string" });
+          }
+          tasks[idx].topic = body.topic.trim();
+        }
         if (body.done !== undefined) tasks[idx].done = Boolean(body.done);
         return respondJson(res, 200, { success: true, data: tasks[idx] });
       }
