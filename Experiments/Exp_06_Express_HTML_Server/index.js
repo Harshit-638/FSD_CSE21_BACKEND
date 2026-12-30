@@ -32,6 +32,10 @@ app.get('/contact', (req, res) => {
   sendHtmlPage(res, 'contact.html');
 });
 
+app.use((req, res) => {
+  res.status(404).send('<h1>404 - Page Not Found</h1><p><a href="/">Go back to Home</a></p>');
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
