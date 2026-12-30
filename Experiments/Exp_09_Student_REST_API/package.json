@@ -1,0 +1,16 @@
+{
+  "name": "exp-09-student-rest-api",
+  "version": "1.0.0",
+  "description": "Experiment 9: Student CRUD REST API with Express and Mongoose",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["express", "mongoose", "mongodb", "rest-api"],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.0.0"
+  }
+}

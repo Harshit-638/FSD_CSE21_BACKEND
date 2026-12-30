@@ -1,0 +1,13 @@
+{
+  "name": "exp-02-fs-crud",
+  "version": "1.0.0",
+  "description": "Experiment 2: File System CRUD operations using fs/promises",
+  "homepage": "https://github.com/Harshit-638/FSD_CSE21_BACKEND#readme",
+  "license": "ISC",
+  "type": "module",
+  "main": "CRUDFS.js",
+  "scripts": {
+    "start": "node CRUDFS.js",
+    "program": "node \"FS program.js\""
+  }
+}

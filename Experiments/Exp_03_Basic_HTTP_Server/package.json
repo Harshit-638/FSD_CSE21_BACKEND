@@ -1,0 +1,11 @@
+{
+  "name": "exp-03-basic-http-server",
+  "version": "1.0.0",
+  "description": "Experiment 3: Basic HTTP server using Node.js http module",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "keywords": ["nodejs", "http", "server"],
+  "license": "ISC"
+}

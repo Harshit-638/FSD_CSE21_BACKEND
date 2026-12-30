@@ -1,0 +1,14 @@
+{
+  "name": "exp-01-events-and-eventloop",
+  "version": "1.0.0",
+  "description": "Experiment 1: Node.js EventEmitter, DOM-like events, and Event Loop visualization",
+  "main": "EventEmitter.js",
+  "scripts": {
+    "start": "node EventEmitter.js",
+    "emitter": "node EventEmitter.js",
+    "button": "node day7.js",
+    "eventloop": "node exp3.js"
+  },
+  "keywords": ["nodejs", "events", "event-loop"],
+  "license": "ISC"
+}

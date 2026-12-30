@@ -1,0 +1,12 @@
+{
+  "name": "exp-05-node-http-routes",
+  "version": "1.0.0",
+  "description": "Experiment 5: Node.js HTTP module routing (HTML pages and REST CRUD routes)",
+  "license": "ISC",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "html-routes": "node routing.js"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "exp-10-mongoose",
+  "version": "1.0.0",
+  "description": "Experiment 10: Express + Mongoose Student API using MVC architecture",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": ["mongoose", "mvc", "express", "mongodb"],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "exp-11-docker-node-mongo",
+  "version": "1.0.0",
+  "description": "Experiment 11: Containerized Node.js + Express + MongoDB application",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["docker", "docker-compose", "nodejs", "mongodb"],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.0.0"
+  }
+}
