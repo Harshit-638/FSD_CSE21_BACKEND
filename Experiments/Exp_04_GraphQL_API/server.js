@@ -30,6 +30,7 @@ const schema = buildSchema(`
 
   type Mutation {
     addStudent(name: String!, age: Int!): Student
+    updateStudent(id: Int!, name: String, age: Int): Student
     deleteStudent(id: Int!): Boolean
   }
 `);
@@ -59,6 +60,14 @@ const root = {
     return newStudent;
   },
 
+  updateStudent: ({ id, name, age }) => {
+    const student = students.find(s => s.id === id);
+    if (!student) return null;
+    if (name !== undefined) student.name = name;
+    if (age !== undefined) student.age = age;
+    return student;
+  },
+
   deleteStudent: ({ id }) => {
     const idx = students.findIndex(s => s.id === id);
     if (idx === -1) return false;
@@ -66,6 +75,10 @@ const root = {
     return true;
   }
 };
+
+app.get('/', (req, res) => {
+  res.json({ message: "GraphQL API is running", endpoint: "/graphql" });
+});
 
 // GraphQL endpoint
 app.use('/graphql', graphqlHTTP({
